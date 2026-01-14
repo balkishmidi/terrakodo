@@ -1,0 +1,47 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <div class="logo-section">
+      <div class="logo-icon">🌱</div>
+      <h1 class="brand-name">Terrakodo</h1>
+      <p class="brand-tagline">Gestion de Tâches</p>
+    </div>
+
+    <div class="login-card">
+      <h2 class="login-title">Bienvenue</h2>
+      <p class="login-subtitle">Connectez-vous pour accéder à vos tâches</p>
+
+      <div class="form-container">
+        <div class="input-group">
+          <label for="email" class="input-label">
+            <span class="label-icon">📧</span>
+            Adresse email
+          </label>
+          <input
+            id="email"
+            type="email"
+            [(ngModel)]="email"
+            placeholder="votre.email@example.com"
+            class="email-input"
+          />
+        </div>
+
+        <button (click)="login()" class="login-button">
+          <span class="button-text">Se connecter</span>
+          <span class="button-icon">→</span>
+        </button>
+      </div>
+
+      <div class="divider">
+        <span class="divider-text">Accès rapide pour démo</span>
+      </div>
+
+      <div class="demo-info">
+        <p class="demo-text">💡 Entrez n'importe quel email pour tester</p>
+      </div>
+    </div>
+
+    <footer class="login-footer">
+      <p>Test technique Angular + NgRx</p>
+    </footer>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+<div class="tasks-wrapper">
+  <!-- Header Section -->
+  <div class="tasks-header">
+    <div class="header-left">
+      <h2 class="tasks-title">
+        <span class="title-icon">📋</span>
+        Mes Tâches
+      </h2>
+      <div class="tasks-count">
+        <span class="count-badge pending">{{ getPendingCount() }} en cours</span>
+        <span class="count-badge completed">{{ getCompletedCount() }} terminées</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="(tasks$ | async)?.length === 0">
+    <div class="empty-icon">📝</div>
+    <h3 class="empty-title">Aucune tâche</h3>
+    <p class="empty-text">Créez votre première tâche ci-dessus pour commencer !</p>
+  </div>
+
+  <!-- Tasks Grid -->
+  <div class="tasks-grid" *ngIf="(tasks$ | async)?.length! > 0">
+
+    <!-- Pending Tasks -->
+    <div class="section-container" *ngIf="getPendingTasks().length > 0">
+      <div class="section-header">
+        <h3 class="section-title"><span class="section-icon">⏳</span> En cours</h3>
+        <span class="section-count">{{ getPendingTasks().length }}</span>
+      </div>
+
+      <div class="tasks-list">
+        <div *ngFor="let task of getPendingTasks()" class="task-card"
+             [class.priority-urgent]="task.priority >= 4"
+             [class.priority-normal]="task.priority >= 2 && task.priority < 4"
+             [class.priority-low]="task.priority < 2">
+
+          <div class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+            <span class="priority-icon">{{ getPriorityIcon(task.priority) }}</span>
+            <span class="priority-text">P{{ task.priority }}</span>
+          </div>
+
+          <div class="task-content">
+            <h4 class="task-title">{{ task.title }}</h4>
+            <p class="task-description">{{ task.description }}</p>
+            <div class="task-meta">
+              <span class="meta-item"><span class="meta-icon">📅</span>{{ task.dueDate | date:'dd/MM/yyyy' }}</span>
+              <span class="meta-item"><span class="meta-icon">🎯</span>Priorité {{ task.priority }}</span>
+            </div>
+          </div>
+
+          <div class="task-actions">
+            <button (click)="toggle(task.id)" class="action-btn complete-btn" title="Marquer comme terminée">
+              ✔️ Terminer
+            </button>
+            <button (click)="delete(task.id)" class="action-btn delete-btn" title="Supprimer">
+              🗑️ Supprimer
+            </button>
+            <button (click)="edit(task)" class="action-btn edit-btn" title="Modifier">
+              ✏️ Modifier
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Tasks -->
+    <div class="section-container completed-section" *ngIf="getCompletedTasks().length > 0">
+      <div class="section-header">
+        <h3 class="section-title"><span class="section-icon">✅</span> Terminées</h3>
+        <span class="section-count">{{ getCompletedTasks().length }}</span>
+      </div>
+
+      <div class="tasks-list">
+        <div *ngFor="let task of getCompletedTasks()" class="task-card completed-card">
+
+          <div class="task-priority completed-priority">
+            <span class="priority-icon">✓</span>
+            <span class="priority-text">Fait</span>
+          </div>
+
+          <div class="task-content">
+            <h4 class="task-title">{{ task.title }}</h4>
+            <p class="task-description">{{ task.description }}</p>
+            <div class="task-meta">
+              <span class="meta-item"><span class="meta-icon">📅</span>{{ task.dueDate | date:'dd/MM/yyyy' }}</span>
+              <span class="meta-item completed-badge"><span class="meta-icon">🎉</span>Complétée</span>
+            </div>
+          </div>
+
+          <div class="task-actions">
+            <button (click)="toggle(task.id)" class="action-btn restore-btn" title="Réactiver la tâche">
+              ↩️ Réactiver
+            </button>
+            <button (click)="delete(task.id)" class="action-btn delete-btn" title="Supprimer">
+              🗑️ Supprimer
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

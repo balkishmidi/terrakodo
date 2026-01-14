@@ -1,0 +1,119 @@
+<div class="task-form-container">
+  <div class="form-header">
+    <div class="header-icon">✨</div>
+    <div class="header-text">
+      <h3 class="form-title">Créer une nouvelle tâche</h3>
+      <p class="form-subtitle">Remplissez les détails de votre tâche</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="task-form">
+    <div class="form-grid">
+      <!-- Title Input -->
+      <div class="form-group full-width">
+        <label for="title" class="form-label">
+          <span class="label-icon">📝</span>
+          <span class="label-text">Titre de la tâche</span>
+          <span class="required">*</span>
+        </label>
+        <input 
+          id="title"
+          type="text"
+          formControlName="title" 
+          placeholder="Ex: Préparer la présentation client"
+          class="form-input"
+        />
+        <div class="error-message" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+          <span class="error-icon">⚠️</span>
+          <span>Le titre est requis (min. 3 caractères)</span>
+        </div>
+      </div>
+
+      <!-- Description Textarea -->
+      <div class="form-group full-width">
+        <label for="description" class="form-label">
+          <span class="label-icon">📄</span>
+          <span class="label-text">Description</span>
+          <span class="required">*</span>
+        </label>
+        <textarea 
+          id="description"
+          formControlName="description" 
+          placeholder="Décrivez votre tâche en détail..."
+          rows="4"
+          class="form-textarea"
+        ></textarea>
+        <div class="error-message" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">
+          <span class="error-icon">⚠️</span>
+          <span>La description est requise (min. 10 caractères)</span>
+        </div>
+      </div>
+
+      <!-- Priority Input -->
+      <div class="form-group">
+        <label for="priority" class="form-label">
+          <span class="label-icon">🎯</span>
+          <span class="label-text">Priorité</span>
+          <span class="required">*</span>
+        </label>
+        <div class="priority-input-wrapper">
+          <input 
+            id="priority"
+            type="number" 
+            min="1" 
+            max="5" 
+            formControlName="priority"
+            class="form-input priority-input"
+          />
+          <div class="priority-indicator">
+            <span class="priority-label" [ngClass]="getPriorityClass()">
+              {{ getPriorityLabel() }}
+            </span>
+          </div>
+        </div>
+        <div class="priority-scale">
+          <span class="scale-item">1️⃣ Faible</span>
+          <span class="scale-item">3️⃣ Moyenne</span>
+          <span class="scale-item">5️⃣ Urgente</span>
+        </div>
+      </div>
+
+      <!-- Due Date Input -->
+      <div class="form-group">
+        <label for="dueDate" class="form-label">
+          <span class="label-icon">📅</span>
+          <span class="label-text">Date d'échéance</span>
+          <span class="required">*</span>
+        </label>
+        <input 
+          id="dueDate"
+          type="date" 
+          formControlName="dueDate"
+          class="form-input date-input"
+        />
+        <div class="error-message" *ngIf="form.get('dueDate')?.invalid && form.get('dueDate')?.touched">
+          <span class="error-icon">⚠️</span>
+          <span>La date est requise</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        [disabled]="form.invalid"
+        class="submit-button"
+        [class.disabled]="form.invalid"
+      >
+        <span class="button-icon">➕</span>
+        <span class="button-text">Créer la tâche</span>
+        <span class="button-arrow">→</span>
+      </button>
+      
+      <p class="form-hint" *ngIf="form.invalid">
+        💡 Remplissez tous les champs requis pour créer la tâche
+      </p>
+    </div>
+  </form>
+</div>

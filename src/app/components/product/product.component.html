@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Products CRUD</h2>
+
+  <!-- Add Product -->
+  <div class="add-product">
+    <input [(ngModel)]="newProduct.name" placeholder="Name">
+    <input type="number" [(ngModel)]="newProduct.price" placeholder="Price">
+    <input [(ngModel)]="newProduct.description" placeholder="Description">
+    <button (click)="addProduct()">Add Product</button>
+  </div>
+
+  <hr>
+
+  <!-- Edit Product -->
+  <div *ngIf="editProductData" class="edit-product">
+    <h3>Edit Product</h3>
+    <input [(ngModel)]="editProductData.name" placeholder="Name">
+    <input type="number" [(ngModel)]="editProductData.price" placeholder="Price">
+    <input [(ngModel)]="editProductData.description" placeholder="Description">
+    <button (click)="updateProduct()">Update</button>
+    <button (click)="cancelEdit()">Cancel</button>
+  </div>
+
+  <hr>
+
+  <!-- Product List -->
+  <ul>
+    <li *ngFor="let product of products">
+      <strong>{{ product.name }}</strong> - ${{ product.price }}
+      <em>{{ product.description }}</em>
+      <button (click)="editProduct(product)">Edit</button>
+      <button (click)="deleteProduct(product.id!)">Delete</button>
+    </li>
+  </ul>
+</div>
